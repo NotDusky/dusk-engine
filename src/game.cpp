@@ -1,23 +1,29 @@
 #include "game.h"
+#include <GLFW/glfw3.h>
 
-Game::Game() {}
+Game::Game() {
+  glfwInit();
+}
 
-Game::~Game() {}
+Game::~Game() {
+  glfwTerminate();
+}
 
 void Game::init() {
-  glfwInit();
-
-  Window *window = new Window();
-  window->set_current();
+  Game game = Game::get_instance();
+  game.window = new Window();
+  game.window->set_current();
 
   gladLoadGL(glfwGetProcAddress);
 
-  window->start();
-  windows.push_back(window);
+  game.window->start();
 }
 
 void Game::run() {
-  while (!windows[0]->should_close()) {
-    windows[0]->swap();
+  Game game = Game::get_instance();
+  while (!game.window->should_close()) {
+    game.window->swap();
+    glfwPollEvents();
+    glDrawArrays(GL_TRIANGLES, 0, 3);
   }
 }

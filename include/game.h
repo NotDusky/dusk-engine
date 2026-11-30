@@ -1,22 +1,28 @@
 #pragma once
-#include <vector>
 
 #define GLAD_GL_IMPLEMENTATION
 #include <glad/gl.h>
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
+#include "mesh.h"
 #include "window.h"
 
 class Game {
 public:
-    Game();
-    ~Game();
+  ~Game();
 
-    void init();
+  static inline Game &get_instance() {
+    static Game instance;
+    return instance;
+  }
 
-    void run();
+  void run();
 
 private:
-    std::vector<Window*> windows;
+  Game();
+
+  void init();
+
+  Window* window;
 };
