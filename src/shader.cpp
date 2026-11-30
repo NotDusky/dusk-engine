@@ -48,3 +48,20 @@ void ShaderProgram::link() {
 void ShaderProgram::enable() {
   glUseProgram(program_id);
 }
+
+void ShaderProgram::render() {
+  this->enable();
+  for (auto model : models) {
+    render_model(model);
+  }
+}
+
+void ShaderProgram::render_model(Model *model) {
+  model->get_mesh().bind();
+  int col_uloc = glGetUniformLocation(program_id, "Color");
+  if (col_uloc >= 0) {
+    float *color = model->get_color();
+    glUniform3f(col_uloc, color[0], color[1], color[2]);
+  }
+  glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+}

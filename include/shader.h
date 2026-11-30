@@ -1,10 +1,12 @@
 #pragma once
 
-#include <iostream>
+#include <unordered_set>
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 #include <glad/gl.h>
+
+#include "model.h"
 
 class Shader {
 public:
@@ -20,6 +22,8 @@ private:
 };
 
 class ShaderProgram {
+  friend Model;
+
 public:
   ShaderProgram();
   ~ShaderProgram();
@@ -30,6 +34,12 @@ public:
 
   void enable();
 
+  void render();
+
 private:
   unsigned int program_id;
+
+  std::unordered_set<Model*> models;
+
+  void render_model(Model* model);
 };
