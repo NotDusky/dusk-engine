@@ -6,19 +6,21 @@
 
 class Window {
 public:
-    Window(int width = 640, int height = 480);
-    ~Window();
+  Window(int width = 640, int height = 480);
+  ~Window();
 
-    void set_current();
+  void set_current();
 
-    bool should_close();
+  bool should_close();
 
-    void start();
+  void start();
 
-    inline void swap() {
-        glfwSwapBuffers(window);
-    }
+  inline void swap() { glfwSwapBuffers(window); }
 
 private:
-    GLFWwindow* window;
+  GLFWwindow *window;
+
+  void on_size_change(int width, int height);
+
+  static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 };
