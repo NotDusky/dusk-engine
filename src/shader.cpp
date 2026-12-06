@@ -1,5 +1,8 @@
 #include "shader.h"
 
+#include <fstream>
+#include <sstream>
+
 Shader::Shader(int type) {
   shader_id = glCreateShader(type);
 }
@@ -20,6 +23,15 @@ void Shader::load_str(const char *source) {
       std::cout << "ERROR::SHADER::COMPILATION_FAILED\n" << infoLog << std::endl;
       std::cout << "ERROR::SHADER::SOURCE::START\n" << source << "\nERROR::SHADER::SOURCE::END" << std::endl;
   }
+}
+
+void Shader::load_file(const char *filename) {
+  std::ifstream file;
+  file.open(filename);
+  std::stringstream source;
+  source << file.rdbuf();
+  file.close();
+  load_str(source.str().c_str());
 }
 
 ShaderProgram::ShaderProgram() {

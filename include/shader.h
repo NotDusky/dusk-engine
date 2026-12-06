@@ -15,6 +15,8 @@ public:
 
   void load_str(const char *source);
 
+  void load_file(const char *filename);
+
   inline unsigned int get_id() { return shader_id; };
 
 private:
