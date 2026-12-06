@@ -18,8 +18,12 @@ Mesh::Core::Core(float *vertices, unsigned int num_vertices,
   glBufferData(GL_ELEMENT_ARRAY_BUFFER, num_indices * sizeof(float), indices,
                GL_STATIC_DRAW);
 
-  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
+  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)0);
   glEnableVertexAttribArray(0);
+
+  glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float),
+                        (void *)(3 * sizeof(float)));
+  glEnableVertexAttribArray(1);
 }
 
 void Mesh::Core::bind() {
@@ -44,7 +48,8 @@ Mesh Mesh::load_mesh(float *vertices, unsigned int num_vertices,
   return mesh;
 }
 
-Mesh Mesh::load_mesh(std::vector<float> vertices, std::vector<unsigned int> indices) {
+Mesh Mesh::load_mesh(std::vector<float> vertices,
+                     std::vector<unsigned int> indices) {
   Core *core = new Core(vertices.data(), vertices.size(), indices.data(),
                         indices.size());
   Mesh mesh;
