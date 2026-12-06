@@ -1,12 +1,15 @@
 #pragma once
 
 #include "mesh.h"
+#include "texture.h"
 
 class ShaderProgram;
 
 class Model {
 public:
-  Model(ShaderProgram *shader, Mesh mesh);
+  Model();
+  Model(ShaderProgram *shader);
+  Model(ShaderProgram *shader, Mesh mesh, Texture texture);
 
   inline Mesh get_mesh() { return mesh; };
 
@@ -24,8 +27,17 @@ public:
     this->color[2] = b;
   }
 
+  void attach_to_shader(ShaderProgram *shader);
+
+  inline void set_mesh(Mesh mesh) { this->mesh = mesh; };
+
+  inline void set_texture(Texture texture) { this->texture = texture; };
+
+  void bind_all();
+
 private:
   float color[3] = {1.0f, 1.0f, 1.0f};
-  ShaderProgram *shader;
+  ShaderProgram *shader = nullptr;
   Mesh mesh;
+  Texture texture;
 };

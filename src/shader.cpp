@@ -57,11 +57,6 @@ void ShaderProgram::render() {
 }
 
 void ShaderProgram::render_model(Model *model) {
-  model->get_mesh().bind();
-  int col_uloc = glGetUniformLocation(program_id, "Color");
-  if (col_uloc >= 0) {
-    float *color = model->get_color();
-    glUniform3f(col_uloc, color[0], color[1], color[2]);
-  }
+  model->bind_all();
   glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 }
