@@ -14,6 +14,9 @@ Model::Model(ShaderProgram *shader, Mesh mesh, Texture texture)
 }
 
 void Model::attach_to_shader(ShaderProgram *shader) {
+  if (this->shader) {
+    this->shader->models.erase(this);
+  }
   this->shader = shader;
   if (!shader) {
     std::cout << "ERROR::MODEL::SHADER_PROGRAM_ATTACH\n"
